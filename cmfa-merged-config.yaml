@@ -874,13 +874,13 @@ rules:
 - DOMAIN,yacd.haishan.me,DIRECT
 - RULE-SET,private,DIRECT
 - RULE-SET,reject,拦截广告
+- RULE-SET,github,选择节点
 - RULE-SET,microsoft,微软服务
 - RULE-SET,games_cn,国内网站
 - RULE-SET,steam,steam
 - RULE-SET,icloud,国内网站
 - RULE-SET,apple,国内网站
 - RULE-SET,google,选择节点
-- RULE-SET,github,选择节点
 - RULE-SET,telegram,选择节点
 - RULE-SET,gfw,选择节点
 - RULE-SET,cn,国内网站
