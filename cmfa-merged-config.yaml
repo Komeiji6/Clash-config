@@ -6,10 +6,19 @@ log-level: info
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
+keep-alive-interval: 15
 find-process-mode: strict
+global-client-fingerprint: chrome
 profile:
   store-selected: true
   store-fake-ip: true
+tun:
+  enable: false
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+  - any:53
 sniffer:
   enable: true
   parse-pure-ip: true
@@ -34,21 +43,34 @@ dns:
   enable: true
   listen: 0.0.0.0:1053
   ipv6: false
+  respect-rules: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
   - '*.lan'
   - '*.local'
+  - '+.cn'
   - localhost.ptlogin2.qq.com
+  - localhost.sec.qq.com
   - +.srv.nintendo.net
   - +.stun.playstation.net
   - xbox.*.microsoft.com
   - +.xboxlive.com
+  - +.battlenet.com.cn
+  - +.wotgame.cn
+  - +.wggames.cn
+  - +.wowsgame.cn
+  - +.wscdns.com
+  - stun.*.*
+  - stun.*.*.*
+  - +.stun.*.*
+  - +.stun.*.*.*
   - time.*.com
   - time.*.gov
   - time.*.edu.cn
   - time.*.apple.com
   - ntp.*.com
+  - +.pool.ntp.org
   - +.msftconnecttest.com
   - +.msftncsi.com
   - connectivitycheck.gstatic.com
@@ -59,18 +81,19 @@ dns:
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
-  nameserver:
+  direct-nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
-  fallback:
+  nameserver:
   - https://dns.google/dns-query
   - https://cloudflare-dns.com/dns-query
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-    - 240.0.0.0/4
-    - 0.0.0.0/32
+  nameserver-policy:
+    'rule-set:private,cn,apple,icloud':
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    '+.jsdelivr.net':
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
 proxies:
 - fingerprint: ''
   name: 香港|非代理·原生|01
@@ -714,8 +737,6 @@ proxy-groups:
 - name: PROXY
   type: select
   include-all: true
-  proxies:
-  - DIRECT
 - name: 漏网之鱼
   type: select
   proxies:
@@ -725,62 +746,72 @@ rule-providers:
   reject:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt
-    path: ./ruleset/reject.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs
+    path: ./ruleset/reject.mrs
     interval: 86400
   icloud:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/icloud.txt
-    path: ./ruleset/icloud.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/icloud.mrs
+    path: ./ruleset/icloud.mrs
     interval: 86400
   apple:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/apple.txt
-    path: ./ruleset/apple.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs
+    path: ./ruleset/apple.mrs
     interval: 86400
   google:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt
-    path: ./ruleset/google.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
+    path: ./ruleset/google.mrs
     interval: 86400
-  proxy:
+  gfw:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt
-    path: ./ruleset/proxy.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs
+    path: ./ruleset/gfw.mrs
     interval: 86400
-  direct:
+  cn:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt
-    path: ./ruleset/direct.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+    path: ./ruleset/cn.mrs
     interval: 86400
   private:
     type: http
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
-    path: ./ruleset/private.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+    path: ./ruleset/private.mrs
     interval: 86400
   telegramcidr:
     type: http
     behavior: ipcidr
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt
-    path: ./ruleset/telegramcidr.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs
+    path: ./ruleset/telegramcidr.mrs
     interval: 86400
   cncidr:
     type: http
     behavior: ipcidr
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt
-    path: ./ruleset/cncidr.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
+    path: ./ruleset/cncidr.mrs
     interval: 86400
   lancidr:
     type: http
     behavior: ipcidr
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt
-    path: ./ruleset/lancidr.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+    path: ./ruleset/lancidr.mrs
     interval: 86400
   applications:
     type: http
@@ -797,11 +828,9 @@ rules:
 - RULE-SET,icloud,DIRECT
 - RULE-SET,apple,DIRECT
 - RULE-SET,google,PROXY
-- RULE-SET,proxy,PROXY
-- RULE-SET,direct,DIRECT
+- RULE-SET,gfw,PROXY
+- RULE-SET,cn,DIRECT
 - RULE-SET,lancidr,DIRECT,no-resolve
 - RULE-SET,cncidr,DIRECT,no-resolve
 - RULE-SET,telegramcidr,PROXY,no-resolve
-- GEOIP,LAN,DIRECT,no-resolve
-- GEOIP,CN,DIRECT,no-resolve
 - MATCH,漏网之鱼
