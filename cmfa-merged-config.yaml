@@ -49,7 +49,7 @@ dns:
   fake-ip-filter:
   - '*.lan'
   - '*.local'
-  - +.cn
+  - '+.cn'
   - localhost.ptlogin2.qq.com
   - localhost.sec.qq.com
   - +.srv.nintendo.net
@@ -88,10 +88,10 @@ dns:
   - https://dns.google/dns-query
   - https://cloudflare-dns.com/dns-query
   nameserver-policy:
-    rule-set:private,cn,apple,icloud:
+    'rule-set:private,cn,apple,icloud':
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
-    +.jsdelivr.net:
+    '+.jsdelivr.net':
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
 proxies:
@@ -723,16 +723,34 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 proxy-groups:
-- name: PROXY
+- name: 选择节点
   type: select
   include-all: true
-  proxies:
-  - DIRECT
 - name: 漏网之鱼
   type: select
   proxies:
-  - PROXY
+  - 选择节点
   - DIRECT
+- name: steam
+  type: select
+  proxies:
+  - 选择节点
+  - DIRECT
+- name: 国内网站
+  type: select
+  proxies:
+  - DIRECT
+  - 选择节点
+- name: 拦截广告
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 微软服务
+  type: select
+  proxies:
+  - DIRECT
+  - 选择节点
 rule-providers:
   reject:
     type: http
@@ -740,6 +758,27 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs
     path: ./ruleset/reject.mrs
+    interval: 86400
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
+    path: ./ruleset/microsoft.mrs
+    interval: 86400
+  games_cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs
+    path: ./ruleset/games_cn.mrs
+    interval: 86400
+  steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs
+    path: ./ruleset/steam.mrs
     interval: 86400
   icloud:
     type: http
@@ -815,13 +854,16 @@ rules:
 - DOMAIN,clash.razord.top,DIRECT
 - DOMAIN,yacd.haishan.me,DIRECT
 - RULE-SET,private,DIRECT
-- RULE-SET,reject,REJECT
-- RULE-SET,icloud,DIRECT
-- RULE-SET,apple,DIRECT
-- RULE-SET,google,PROXY
-- RULE-SET,gfw,PROXY
-- RULE-SET,cn,DIRECT
+- RULE-SET,reject,拦截广告
+- RULE-SET,microsoft,微软服务
+- RULE-SET,games_cn,国内网站
+- RULE-SET,steam,steam
+- RULE-SET,icloud,国内网站
+- RULE-SET,apple,国内网站
+- RULE-SET,google,选择节点
+- RULE-SET,gfw,选择节点
+- RULE-SET,cn,国内网站
 - RULE-SET,lancidr,DIRECT,no-resolve
-- RULE-SET,cncidr,DIRECT,no-resolve
-- RULE-SET,telegramcidr,PROXY,no-resolve
+- RULE-SET,cncidr,国内网站,no-resolve
+- RULE-SET,telegramcidr,选择节点,no-resolve
 - MATCH,漏网之鱼
