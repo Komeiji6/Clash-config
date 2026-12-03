@@ -88,7 +88,7 @@ dns:
   - https://dns.google/dns-query
   - https://cloudflare-dns.com/dns-query
   nameserver-policy:
-    'rule-set:private,cn,apple,icloud':
+    'rule-set:private':
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
     '+.jsdelivr.net':
@@ -801,6 +801,20 @@ rule-providers:
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
     path: ./ruleset/google.mrs
     interval: 86400
+  github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
+    path: ./ruleset/github.mrs
+    interval: 86400
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs
+    path: ./ruleset/telegram.mrs
+    interval: 86400
   gfw:
     type: http
     behavior: domain
@@ -861,6 +875,8 @@ rules:
 - RULE-SET,icloud,国内网站
 - RULE-SET,apple,国内网站
 - RULE-SET,google,选择节点
+- RULE-SET,github,选择节点
+- RULE-SET,telegram,选择节点
 - RULE-SET,gfw,选择节点
 - RULE-SET,cn,国内网站
 - RULE-SET,lancidr,DIRECT,no-resolve
