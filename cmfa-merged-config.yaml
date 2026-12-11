@@ -96,23 +96,13 @@ dns:
     - https://doh.pub/dns-query
 proxies:
 - name: 香港|非代理·原生|01
-  server: hkff.fzvip1.com
-  port: 27110
-  type: trojan
-  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
-  sni: www.biliimg.com
-  skip-cert-verify: true
-  udp: true
-- client-fingerprint: chrome
-  name: 香港|非代理·原生|02
-  password: 0324fbc29561
-  port: 443
-  server: 5641sdds.df6h451rh.xin
-  skip-cert-verify: true
-  sni: images.ctfassets.net
   type: anytls
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  password: 0324fbc29561
   udp: true
-  x-toolall-mihomo: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
 - name: 台湾|非代理·原生|01
   password: 2902c46c8493
   port: 443
@@ -121,9 +111,7 @@ proxies:
   sni: px.ads.linkedin.com
   type: anytls
   udp: true
-  x-toolall-mihomo: true
-- client-fingerprint: chrome
-  name: 台湾|非代理·原生|02
+- name: 台湾|非代理·原生|02
   password: 0324fbc29561
   port: 443
   server: a54ge.df6h451rh.xin
@@ -131,7 +119,6 @@ proxies:
   sni: docs.microsoft.com
   type: anytls
   udp: true
-  x-toolall-mihomo: true
 - name: 俄罗斯|非代理·原生|01
   server: 45.151.30.168
   port: 443
@@ -145,6 +132,23 @@ proxies:
   reality-opts:
     public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
     short-id: ce4cd8d433634055
+- type: vless
+  name: 德国|非代理·原生|01
+  server: 89.150.40.253
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  udp: true
+  tls: true
+  servername: c2a3fcg.de27.hopnode.icu
+  sni: c2a3fcg.de27.hopnode.icu
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7b9452553f64
 - type: hysteria
   name: 美国|非代理·原生|01
   server: 137.175.82.41
@@ -159,76 +163,19 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-- type: hysteria
-  name: 美国|非代理·原生|02
-  server: 137.175.82.42
-  port: 20022
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '20'
-  down: '20'
-  auth-str: dongtaiwang.com
-- name: 德国|非代理·原生|01
-  server: 89.169.39.73
-  port: 443
+- name: 美国|非代理·原生|02
   type: vless
-  client-fingerprint: chrome
-  uuid: 625b079b-68be-4b12-9fcc-17e6b467c261
-  network: tcp
-  tls: true
-  servername: eh.vk.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: KIA2cXP0NCnJ3EuwRI4pPENSWhf17D_GJFaRetPfkEM
-    short-id: eb2d4d05fe8ae476
-- type: vless
-  name: 德国|非代理·原生|02
-  server: 196.196.148.187
+  server: 196.196.148.234
   port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
   udp: true
   tls: true
-  servername: 33999at.de22.hopnode.icu
-  sni: 33999at.de22.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
-- name: 波兰|非代理·原生|01
-  type: vless
-  server: 87.242.127.127
-  port: 15297
-  uuid: 5b1501f6-e7a5-4a36-b9bc-ee7c883d5c84
-  udp: true
-  tls: true
-  servername: it.amplik.net
+  servername: 8cc3e3t.us12.safetunn.shop
   client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 德国|非代理·原生|03
-  server: xray-vless.apps.opsily.com
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: 9c4e1a7b-3f2d-4b8e-9a1c-6d5e4f3a2b10
-  network: ws
-  tls: true
-  servername: xray-vless.apps.opsily.com
-  ws-opts:
-    path: '%2Fvless'
-    headers:
-      Host: xray-vless.apps.opsily.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
+    short-id: 0fce982486ad9e62
 - name: 美国|非代理·原生|03
   server: ssr2.762988.xyz
   port: 33336
@@ -238,64 +185,22 @@ proxies:
   protocol: auth_chain_a
   obfs: tls1.2_ticket_auth
 - client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 7b9452553f64
-  name: 德国|非代理·原生|04
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  server: 89.150.40.253
-  servername: c2a3fcg.de27.hopnode.icu
-  skip-cert-verify: false
-  sni: c2a3fcg.de27.hopnode.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  x-toolall-mihomo: true
-- name: 香港|非代理·原生|03
-  type: vless
-  server: 191.223.39.246
-  port: 443
-  uuid: 16e7bbe3-1299-4ddb-a4d8-cb3c027e09c6
-  udp: true
-  tls: true
-  servername: www.17173.com
-  client-fingerprint: chrome
+  encryption: none
   flow: xtls-rprx-vision
-  reality-opts:
-    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
-    short-id: c6b71ca78e0b8edf
-- name: 荷兰|非代理·原生|01
-  server: de3newswallet.velnux.ir
-  port: 5031
-  type: vless
-  client-fingerprint: chrome
-  uuid: 862fd00e-2a90-427c-be6b-2ba6c47809fc
+  name: 瑞典|非代理·原生|01
   network: tcp
-  tls: true
-  servername: www.hetzner.com
-  reality-opts:
-    public-key: dMOaYcJKvsgNdFhtr_0UU4i2JXPZ0lhXh1_PmcxZEGc
-    short-id: c237f0ebd01fac41
-- name: 美国|非代理·原生|04
-  type: vmess
-  server: 172.67.190.164
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  udp: true
+  reality-opts:
+    public-key: W_Gh2SipeptUT6nDrxghHTWJRx4Je0A0VWEa3GZZmDc
+    short-id: ''
+  server: 136.148.219.215
+  servername: samtalsrum.mooo.com
   tls: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: 美国|非代理·原生|05
+  type: vless
+  udp: true
+  uuid: d15522ca-4673-47a8-8b05-fdbb00cc2ab1
+  xudp: true
+- name: 美国|非代理·原生|04
   type: vmess
   server: 104.18.42.163
   port: 443
@@ -310,7 +215,7 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 美国|非代理·原生|06
+- name: 美国|非代理·原生|05
   type: vmess
   server: guanwang.awsno.com
   port: 443
@@ -325,7 +230,7 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 美国|非代理·原生|07
+- name: 美国|非代理·原生|06
   type: vmess
   server: 199.181.197.1
   port: 443
@@ -340,23 +245,74 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 美国|非代理·原生|08
-  server: 196.196.148.234
+- name: 美国|非代理·原生|07
+  type: vmess
+  server: 172.67.190.164
   port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  reality-opts:
-    public-key: S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs
-    short-id: 28b99a1914c6d218
-  servername: a67a39g.us12.safetunn.shop
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 27275890f08a
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
   udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 美国|非代理·原生|08
+  type: vmess
+  server: 204.12.225.226
+  port: 443
+  uuid: ee716238-0808-4db5-a6be-145dab475114
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: avgobeat.org
+  network: ws
+  ws-opts:
+    path: /linkvws
+    headers:
+      Host: avgobeat.org
+- name: 德国|非代理·原生|02
+  type: vless
+  server: 196.196.148.187
+  port: 443
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  udp: true
+  tls: true
+  servername: 33999at.de22.hopnode.icu
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
+    short-id: 217d9020b82aa769
 - name: 美国|非代理·原生|09
+  password: 0324fbc29561
+  port: 443
+  server: sdf65h46wr.df6h451rh.xin
+  skip-cert-verify: true
+  sni: sdf65h46wr.df6h451rh.xin
+  type: anytls
+  udp: true
+- name: 美国|非代理·原生|10
+  type: vless
+  server: folio198.illustrates.help
+  port: 443
+  uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
+  udp: true
+  tls: true
+  servername: folio198.illustrates.help
+  client-fingerprint: edge
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /api/editions/f198-de
+    headers:
+      Host: folio198.illustrates.help
+- name: 美国|非代理·原生|11
   type: vmess
   server: www.shopify.com
   port: 443
@@ -372,49 +328,54 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 瑞士|非代理·广播|01
-  type: vless
-  server: ch.offertube.space
+- client-fingerprint: chrome
+  encryption: none
+  name: 荷兰|非代理·广播|01
+  network: xhttp
   port: 443
-  uuid: a977ab8a-d9a9-44b1-b884-28abf6555f02
-  udp: true
+  server: 201.34.142.108
+  servername: 201.34.142.108
   tls: true
-  servername: www.yahoo.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: uVwRV31gpiGSl0EpHof_vtK8HW0I2K6Cd_DTBDfjrGQ
-    short-id: cd02457b7409923f
-- name: 德国|非代理·广播|01
   type: vless
-  server: 185.231.204.17
-  port: 443
-  uuid: e91a08fa-f796-45e9-a55d-a9c814ccb556
   udp: true
-  tls: true
-  servername: luka.roytg.com
-  client-fingerprint: randomized
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: RhT89A03PdRQI1KKYAOjJXB5MCELz4EK7RoSEmzTNXY
-    short-id: 9a43d4d2b2c7a253
+  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
+  xhttp-opts:
+    mode: auto
+    path: /assets/nlrelay01/
+  xudp: true
 - name: 美国|非代理·广播|01
-  type: vless
   server: 84.75.64.113
   port: 443
+  type: vless
   uuid: 19966bd7-d1a3-4d3f-927c-a2ffa701e948
-  udp: true
   tls: true
-  servername: 4e5a25x.nl12.hopnode.icu
-  client-fingerprint: firefox
   reality-opts:
     public-key: HNfGiPB8BUxHk98fVH9RyPnYPyxITFQJ06DgpbWJS1Y
     short-id: 63b9a2834476a06b
+  servername: 4e5a25x.nl12.hopnode.icu
+  client-fingerprint: firefox
   network: xhttp
   xhttp-opts:
     path: /a0c959ca64eb
     host: 4e5a25x.nl12.hopnode.icu
     mode: auto
-- name: 荷兰|非代理·广播|01
+  udp: true
+- name: 瑞士|非代理·广播|01
+  server: ch1-6k9.wcloud.su
+  port: 3280
+  type: vless
+  uuid: c10d882e-f5e0-4015-9987-c566e43ef8ad
+  tls: true
+  alpn:
+  - h2
+  servername: ch1-6k9.wcloud.su
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: grpc
+  udp: true
+- name: 荷兰|非代理·广播|02
   type: vless
   server: 135.126.12.79
   port: 443
@@ -428,126 +389,7 @@ proxies:
     path: /ws
     headers:
       Host: netherlands.please-ne-bante.site
-- type: vless
-  name: 新加坡|非代理·广播|01
-  server: free.fugui.lol
-  port: 51283
-  uuid: e9506a45-7e61-4a60-8a58-24023180b6fd
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: swdist.apple.com
-  sni: swdist.apple.com
-  skip-cert-verify: false
-  client-fingerprint: ios
-  reality-opts:
-    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
-    short-id: fa514b83
-- type: vless
-  name: 香港|非代理·广播|01
-  server: 104.16.100.249
-  port: 443
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  udp: true
-  tls: true
-  servername: senflarelink-node-lyrx02.pages.dev
-  sni: senflarelink-node-lyrx02.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: senflarelink-node-lyrx02.pages.dev
-- name: 美国|非代理·广播|02
-  type: vless
-  server: 95.129.236.149
-  port: 443
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-  udp: true
-  tls: true
-  servername: d.nehtar.ru
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/ed538a1fa54bd54fb14352a847675357
-    headers:
-      Host: d.nehtar.ru
-- name: CY|代理·原生|01
-  server: 185.177.73.146
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: d5e99617-9ced-4ce6-b245-b29fbde535da
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg
-    short-id: 288eaa92
-- name: 立陶宛|代理·原生|01
-  server: a-content.multirouterapp.com
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: 8256a060-f82a-45b6-88e9-311f2c722521
-  network: grpc
-  tls: true
-  servername: cloudnativecontrol.com
-  reality-opts:
-    public-key: C6nh6hqFTbtizgSH8vGmw2XUxsQAbAW3jPylpgGvfl4
-    short-id: a1b2c3d4e5f6a7b8
-  grpc-opts:
-    grpc-service-name: moktana.net.v1.StreamService
-- name: 挪威|非代理·广播|01
-  server: 194.5.98.83
-  port: 8443
-  type: trojan
-  network: ws
-  sni: likejennie.pages.dev
-  password: f426d3c9-fb43-43c0-868b-898dfa451a74
-  ws-opts: {}
-- name: 立陶宛|代理·原生|02
-  server: a-content.multirouterapp.com
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: 233171ce-3632-4ad8-8c7e-9a77134d2b5a
-  network: grpc
-  tls: true
-  servername: preview-instance.cloudnativecontrol.com
-  reality-opts:
-    public-key: C6nh6hqFTbtizgSH8vGmw2XUxsQAbAW3jPylpgGvfl4
-    short-id: a1b2c3d4e5f6a7b8
-  grpc-opts:
-    grpc-service-name: moktana.net.v1.StreamService
-- name: 瑞士|非代理·广播|02
-  type: vless
-  server: 130.49.57.20
-  port: 443
-  uuid: a977ab8a-d9a9-44b1-b884-28abf6555f02
-  udp: true
-  tls: true
-  servername: www.yahoo.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: uVwRV31gpiGSl0EpHof_vtK8HW0I2K6Cd_DTBDfjrGQ
-    short-id: cd02457b7409923f
-- name: 美国|代理·原生|01
-  server: 38.6.222.132
-  port: 11008
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 荷兰|非代理·广播|02
+- name: 荷兰|非代理·广播|03
   server: ru-nltw1.wemakecode.ru
   port: 443
   type: vless
@@ -561,6 +403,49 @@ proxies:
     host: ru-nltw1.wemakecode.ru
     mode: auto
   udp: true
+- name: 美国|非代理·广播|02
+  type: vless
+  server: 155.212.131.111
+  port: 2087
+  uuid: 13cd227f-9345-45f7-a5c9-fbaf294f3477
+  udp: true
+  tls: true
+  servername: il2.corgi-community.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: RyFolGcWjQa_SWnHEIhkNjZ6CRYSIRCpQcZzDlqryUk
+    short-id: 6715797fd4fe5bda
+- type: vless
+  name: CY|代理·原生|01
+  server: 185.177.73.146
+  port: 443
+  uuid: d5e99617-9ced-4ce6-b245-b29fbde535da
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.apple.com
+  sni: www.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg
+    short-id: 288eaa92
+- client-fingerprint: chrome
+  encryption: none
+  name: 荷兰|非代理·广播|04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  server: 196.242.10.27
+  servername: 8d3887t.nl25.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  xudp: true
 - type: vless
   name: 波兰|非代理·广播|01
   server: 45.92.143.22
@@ -571,106 +456,10 @@ proxies:
   servername: 95e489t.pl17.hopnode.icu
   sni: 95e489t.pl17.hopnode.icu
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   reality-opts:
     public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
     short-id: 1463e3da6fb051f8
-- client-fingerprint: chrome
-  encryption: none
-  name: 荷兰|非代理·广播|03
-  network: xhttp
-  port: 443
-  server: 201.34.142.108
-  servername: 201.34.142.108
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
-  xhttp-opts:
-    mode: auto
-    path: /assets/nlrelay01/
-  xudp: true
-- name: 英国|代理·原生|01
-  type: vless
-  server: 201.24.52.205
-  port: 443
-  uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
-  udp: true
-  tls: true
-  servername: folio245.illustrates.help
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: uhcRwQcGh05zciiwy1ztguXPDYpoulyjTlq3zlJbE0Y
-    short-id: db45c4b584b4c3d8
-- name: 阿联酋|代理·原生|01
-  type: vless
-  server: 103.112.70.144
-  port: 38813
-  uuid: 77fe9ae4-4f51-407e-bfe5-26ea32988f98
-  udp: true
-  tls: true
-  servername: ae.jetstoreapp.ru
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: G2aHDXAHF_UIGenxAT3IOqQh8yMKbyEiFt0b_iQtGUs
-    short-id: 1e5d194f7725abeb
-  network: xhttp
-  xhttp-opts:
-    path: /4a65435f3a1b
-    host: ae.jetstoreapp.ru
-    mode: auto
-- type: vless
-  name: 美国|非代理·广播|03
-  server: g1.fi-9.ccwu.cc
-  port: 443
-  uuid: 12f1493e-d731-481d-848e-e4c5ecbcfcc6
-  udp: true
-  tls: true
-  servername: g1.fi-9.ccwu.cc
-  sni: g1.fi-9.ccwu.cc
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /q9WtwvD6zYYH36n
-    headers:
-      Host: g1.fi-9.ccwu.cc
-    v2ray-http-upgrade: true
-- name: 美国|代理·原生|02
-  server: 38.6.222.131
-  port: 11008
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- type: vless
-  name: 美国|非代理·广播|04
-  server: y7.fi-9.ccwu.cc
-  port: 443
-  uuid: 12f1493e-d731-481d-848e-e4c5ecbcfcc6
-  udp: true
-  tls: true
-  servername: y7.fi-9.ccwu.cc
-  sni: y7.fi-9.ccwu.cc
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /q9WtwvD6zYYH36n
-    headers:
-      Host: y7.fi-9.ccwu.cc
-    v2ray-http-upgrade: true
 - type: vless
   name: SC|非代理·广播|01
   server: 199.19.77.70
@@ -686,19 +475,51 @@ proxies:
   reality-opts:
     public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
     short-id: 495b02e4ce9bacd3
-- name: 瑞士|非代理·广播|03
-  type: vless
-  server: cloud.somoni-network.work
-  port: 443
-  uuid: 851608cf-695a-000a-856c-9459172a3798
+- type: vless
+  name: 芬兰|非代理·广播|01
+  server: ser4.plasmoon.ir
+  port: 2070
+  uuid: 01af98a1-d636-45ef-91f7-379392b89d82
   udp: true
   tls: true
-  servername: cloud.somoni-network.work
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: F50kBpSzEPB_qLPOTgh2DJqy0fsG1ELdC2Sz13eH5x4
-    short-id: ''
+  servername: tun2.plasmoon.ir
+  sni: tun2.plasmoon.ir
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+- name: 美国|非代理·广播|03
+  type: vless
+  server: 95.129.236.149
+  port: 443
+  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  udp: true
+  tls: true
+  servername: d.nehtar.ru
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/ed538a1fa54bd54fb14352a847675357
+    headers:
+      Host: d.nehtar.ru
+- alpn:
+  - h3
+  client-fingerprint: chrome
+  encryption: none
+  name: 美国|非代理·广播|04
+  network: xhttp
+  port: 443
+  server: y3.20260721-17bd-4f96-bd76-6bc5ef00a26e.ccwu.cc
+  servername: y3.20260721-17bd-4f96-bd76-6bc5ef00a26e.ccwu.cc
+  tls: true
+  type: vless
+  udp: true
+  uuid: 03e379c4-3598-4741-a67f-3736b5c394d0
+  xhttp-opts:
+    host: y3.20260721-17bd-4f96-bd76-6bc5ef00a26e.ccwu.cc
+    mode: auto
+    path: /8cmzT1ynu031eIgNw
+  xudp: true
 - type: vless
   name: 法国|非代理·广播|01
   server: 46.8.220.11
@@ -713,71 +534,159 @@ proxies:
   reality-opts:
     public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
     short-id: 4a6efd81
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  down: '55'
-  name: 美国|代理·原生|03
-  port: 22335
-  server: 198.200.57.142
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-- name: 芬兰|非代理·广播|01
-  type: trojan
-  server: 31.77.138.59
-  port: 443
-  password: wmE07TDrSE4z1-c6weJurQP827HLp6wQ
+- name: 美国|非代理·广播|05
+  type: vless
+  server: in11.corgicached.com
+  port: 2087
+  uuid: 13cd227f-9345-45f7-a5c9-fbaf294f3477
   udp: true
   tls: true
-  sni: fl.global-cdn.org
+  servername: il2.corgi-community.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: RyFolGcWjQa_SWnHEIhkNjZ6CRYSIRCpQcZzDlqryUk
+    short-id: 6715797fd4fe5bda
+- name: 法国|代理VPN·广播|01
+  server: 222.167.237.236
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: 6a5c4777-1341-47ac-acc2-edd4473df18d
+  network: grpc
   alpn:
   - h2
+  tls: true
+  servername: tansy-crest.cdn.cachefleet.com
+  grpc-opts:
+    grpc-service-name: 3fa1cdac1830d911
+- name: 荷兰|代理·广播|01
+  server: 196.240.6.121
+  port: 443
+  type: vless
+  uuid: 13982bad-0fae-4878-aafc-b185c8422abc
+  tls: true
+  alpn:
+  - h2
+  servername: 13982bad.ferrin.uk
   client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    mode: auto
+  udp: true
+- name: 荷兰|代理·广播|02
+  server: 196.240.6.121
+  port: 443
+  type: vless
+  uuid: 20be5387-ac14-45ea-a9d5-9ceb89eb64da
+  tls: true
+  alpn:
+  - h2
+  servername: 20be5387.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    mode: auto
+  udp: true
+- name: 德国|代理·广播|01
+  server: 15.188.78.227
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+- client-fingerprint: chrome
+  encryption: none
+  http-opts:
+    headers:
+      Host:
+      - technolife.com
+    path:
+    - /
+  name: 荷兰|代理VPN·广播|01
+  network: http
+  port: 49448
+  reality-opts:
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+  server: foriran.captain-na.com
+  servername: www.cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
+  xudp: true
+- name: 荷兰|代理·广播|03
+  type: vless
+  server: 196.240.4.23
+  port: 443
+  uuid: 0a6d793d-c0a7-4085-ab1e-7a8273c6516e
+  udp: true
+  tls: true
+  servername: 0a6d793d.ferrin.uk
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: 0a6d793d.ferrin.uk
+    mode: auto
+- name: 阿塞拜疆|代理·广播|01
+  server: 187.55.160.179
+  port: 443
+  type: vless
+  uuid: 7335723e-8a3e-450e-a192-8c6164c10b97
+  tls: true
+  servername: alder-fen.cdn.cachefleet.com
+  client-fingerprint: qq
   network: grpc
   grpc-opts:
-    grpc-service-name: ajv
-- name: 新加坡|非代理·广播|02
-  type: vless
-  server: 107.149.188.172
-  port: 443
-  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+    grpc-mode: gun
+    grpc-service-name: lqf494l6wg00q71y
   udp: true
-  tls: true
-  servername: www.17173.com
+- name: 英国|代理·广播|01
+  server: 136.234.36.210
+  port: 443
+  type: vless
   client-fingerprint: chrome
+  uuid: 81d0613c-8ffe-4771-bc1a-0a04224e8fc0
+  network: tcp
+  tls: true
+  servername: perdelka.belka.tv
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
-    short-id: d775f62d2182fd20
-- name: 美国|代理·原生|04
-  server: homestead-walloping.sports-streams.org
+    public-key: _qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ
+    short-id: a9dc98a7dc87a7dc
+- name: 荷兰|代理·广播|04
+  server: 196.240.4.22
   port: 443
   type: vless
-  client-fingerprint: chrome
-  uuid: 569b66c6-e9be-405a-9b67-873d6bd1b709
+  uuid: 4c922a45-0f84-449e-8bc9-99d9e2b7cf06
+  tls: true
+  alpn:
+  - h2
+  servername: 4c922a45.ferrin.uk
+  client-fingerprint: firefox
   network: xhttp
-  tls: true
-  servername: liggo.love
-  reality-opts:
-    public-key: iQCvXMQZR-eT2MVmXP7c99cvcle22mVWuKem_345BWM
-    short-id: ''
-- type: vless
-  name: 爱沙尼亚|非代理·广播|01
-  server: 199.19.77.29
+  xhttp-opts:
+    path: /
+    mode: auto
+  udp: true
+- name: 瑞士|未知|01
+  type: vless
+  server: 130.49.57.20
   port: 443
-  uuid: 0c68b325-5c39-4b0d-b528-cdab82fc767e
-  flow: xtls-rprx-vision
+  uuid: a977ab8a-d9a9-44b1-b884-28abf6555f02
   udp: true
   tls: true
-  servername: 6afe6ft.ee1.hopnode.icu
-  sni: 6afe6ft.ee1.hopnode.icu
-  skip-cert-verify: false
+  servername: www.yahoo.com
   client-fingerprint: firefox
   reality-opts:
-    public-key: 8qiB_dtt6ydzp1NL6gz5lv5fhqD3ETXara54NDCUsTU
-    short-id: 83ccdf1a74af46f1
+    public-key: uVwRV31gpiGSl0EpHof_vtK8HW0I2K6Cd_DTBDfjrGQ
+    short-id: cd02457b7409923f
 proxy-groups:
 - name: 选择节点
   type: select
