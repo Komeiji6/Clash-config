@@ -95,14 +95,45 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
 proxies:
-- name: 香港|非代理·原生|01
-  password: 2902c46c8493
-  port: 443
-  server: 56481.df6h451rh.xin
+- type: hysteria
+  name: 美国|非代理·原生|01
+  server: 204.202.24.20
+  port: 35678
+  password: dongtaiwang.com
+  tls: true
+  servername: www.bing.com
+  sni: www.bing.com
   skip-cert-verify: true
-  sni: images.ctfassets.net
+  alpn:
+  - h3
+  up: '100'
+  down: '100'
+  auth-str: dongtaiwang.com
+- name: 香港|非代理·原生|01
   type: anytls
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  password: 0324fbc29561
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
 - name: 香港|非代理·原生|02
+  type: anytls
+  server: 56481.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 台湾|非代理·原生|01
+  type: anytls
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  password: 0324fbc29561
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 香港|非代理·原生|03
   type: anytls
   server: ibsdsf.df6h451rh.xin
   port: 443
@@ -110,22 +141,85 @@ proxies:
   udp: true
   sni: docs.microsoft.com
   skip-cert-verify: true
-- name: 美国|非代理·原生|01
-  type: vmess
-  server: guanwang.awsno.com
+- name: 美国|非代理·原生|02
+  server: jpaws.5560721.xyz
+  port: 49994
+  type: anytls
+  password: 8502154e-381b-47f5-8d5e-14197f5b5bbc
+  udp: true
+  sni: usan.5560721.xyz
+  skip-cert-verify: true
+- type: vless
+  name: 美国|非代理·原生|03
+  server: 204.138.145.163
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
+  uuid: 9e92bb57-2332-4c30-bb97-f269a94e53a3
+  flow: xtls-rprx-vision
   udp: true
   tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: SkR5Vn9gdkPsr7MInaC9rkAaJz57VeGN4U2AgXaol0s
+    short-id: 296654cee8d6832e
+- type: anytls
+  name: 台湾|非代理·原生|02
+  server: vv.woyaosongwaimai.top
+  port: 55005
+  password: 1366755a-391c-4625-a12b-4237a6e5a5a2
+  tls: true
+  servername: tw2.jueduibupao.top
+  sni: tw2.jueduibupao.top
+  skip-cert-verify: true
+- name: 美国|非代理·原生|04
+  server: 38.86.135.210
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 德国|非代理·原生|01
+  type: vless
+  server: ec51edt.de12.velloran.shop
+  port: 443
+  uuid: e4cadc49-d18e-4fb7-847f-700d79faf27e
+  udp: true
+  tls: true
+  servername: ec51edt.de12.velloran.shop
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: _T0JshWKPS3ZunlofKC64Vi_QkdN5tvq00q_rFhxAXM
+    short-id: ffc29a8801083c28
+- name: 美国|非代理·原生|05
+  type: vmess
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
   servername: guanwang.awsno.com
   network: ws
   ws-opts:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 美国|非代理·原生|02
+- name: 美国|非代理·原生|06
+  type: ss
+  server: 142.214.215.218
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 美国|非代理·原生|07
   type: vmess
   server: 172.67.190.164
   port: 443
@@ -140,37 +234,78 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 德国|非代理·原生|01
-  type: ss
-  server: 88.198.75.112
-  port: 35184
-  cipher: 2022-blake3-aes-256-gcm
-  password: YrKhjSv++blv3D9kBTmrWORJfPbr3h0Y5a9StHgRIpA=:17l4Z2Qi1a7Fr0FcBwQ7Hk0Ti5+LCCrrlM1gFUY8Bbo=
-  udp: true
-- name: 香港|非代理·广播|01
+- name: 美国|非代理·原生|08
   type: vmess
-  server: 151.247.44.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: guanwang.awsno.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
   cipher: auto
   udp: true
   tls: true
-  servername: xmfhlpy.com
-- name: 韩国|非代理·广播|01
-  server: 183.102.29.196
-  port: 12337
-  type: vless
-  uuid: a4e9d95f-1b2a-4495-aea7-23b35b750643
-  tls: true
-  servername: senflarelink-node-h5hpg0.pages.dev
-  client-fingerprint: chrome
+  servername: guanwang.awsno.com
   network: ws
   ws-opts:
-    path: /
+    path: /hls/cctv5phd.m3u8
     headers:
-      Host: senflarelink-node-h5hpg0.pages.dev
-    v2ray-http-upgrade: false
+      Host: guanwang.awsno.com
+- type: vless
+  name: 美国|非代理·原生|09
+  server: 104.192.82.94
+  port: 443
+  uuid: afb586ee-0aa2-4a08-a62e-fe43727263da
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.17173.com
+  sni: www.17173.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
+    short-id: 664f6c2dcbea3b3d
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 20
+  name: 美国|非代理·原生|10
+  port: 20022
+  protocol: udp
+  server: 137.175.82.43
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  udp: true
+  up: 20
+- type: vmess
+  name: 香港|非代理·广播|01
+  server: 151.247.44.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vless
+  name: 美国|非代理·原生|11
+  server: 109.66.98.115
+  port: 25336
+  uuid: eb49d7c0-b97f-470a-86eb-323587467980
+  udp: true
+  tls: true
+  servername: cdn-us.floweb.club
+  sni: cdn-us.floweb.club
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0
+    short-id: d5f229ca5b84385c
+  network: grpc
+  grpc-opts:
+    grpc-service-name: assets
 - name: 新加坡|非代理·广播|01
   type: hysteria2
   server: 66.42.62.253
@@ -180,27 +315,60 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY
+- type: ss
+  name: 新加坡|非代理·广播|02
+  server: 43.160.158.197
+  port: 18888
+  password: 4b6bc6ca5a8dc860
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- name: 德国|非代理·广播|01
+  server: passgertuntls04.passershopir9803.top
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: a049f3d8-e46c-48ce-9dfc-f90aeb2b60a0
+  network: ws
+  tls: true
+  servername: passgerdir02.passershopir9803.top
+  ws-opts:
+    path: '%2Fvr1027'
+    headers:
+      Host: passgerdir02.passershopir9803.top
+- type: ss
+  name: 新加坡|非代理·广播|03
+  server: 43.160.157.206
+  port: 18888
+  password: 4b6bc6ca5a8dc860
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
 - name: 香港|非代理·广播|02
-  type: vmess
-  server: 151.247.44.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SI|非代理·广播|01
+  type: vless
+  server: isiai-1-1-----1------1----1-1--2-3-2------2------2.kafsh-topakin.ir
+  port: 443
+  uuid: a04e5114-689e-4666-a2e0-4ae2e494932e
   udp: true
   tls: true
-  servername: xmfhlpy.com
+  servername: www.techradar.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 9RpvfemALWZu1ezPXBZyqY9Waqv0lgRtXd0APFyUmn8
+    short-id: aca3
+  network: grpc
+  grpc-opts:
+    grpc-service-name: BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray------BanV2ray
 - name: 荷兰|非代理·广播|01
-  type: vmess
-  server: 95.155.131.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 荷兰|非代理·广播|02
   server: 201.34.142.108
   port: 443
   type: vless
@@ -212,86 +380,27 @@ proxies:
     path: /assets/nlrelay01/
     mode: auto
   udp: true
-- name: 英国|未知|01
-  type: vless
-  server: 194.147.173.117
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  udp: true
-  tls: true
-  servername: uk1.connectsuite.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
-- name: 日本|非代理·广播|01
-  server: see.dongliyun.click
-  port: 35404
-  type: anytls
-  password: 75b593ba-6001-450e-a285-d8abf427beb7
-  udp: true
-  skip-cert-verify: true
-- name: 瑞典|非代理·原生|01
-  server: 153.56.231.178
-  port: 443
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 日本|非代理·广播|02
-  server: see.dongliyun.click
-  port: 35404
-  type: anytls
-  password: 15267f34-bddc-46d2-b274-99a2bd276bad
-  udp: true
-  skip-cert-verify: true
-- name: 美国|代理·原生|01
-  server: 38.6.222.131
-  port: 11008
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 美国|代理·原生|02
-  server: 198.200.57.142
-  port: 22335
-  type: hysteria
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  up: 11
-  down: 55
-  protocol: udp
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 新加坡|代理·广播|01
-  type: vmess
-  server: 178.83.114.62
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
+- cipher: aes-256-gcm
+  name: 日本|非代理·广播|01
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.9
+  type: ss
 - type: vmess
   name: 加拿大|非代理·广播|01
-  server: 178.93.212.231
+  server: 178.93.212.152
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|02
+  server: 178.93.212.24
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -301,41 +410,21 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: 美国|非代理·原生|03
-  type: anytls
-  server: sdf65h46wr.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  udp: true
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-- name: 德国|代理·广播|01
-  type: vmess
-  server: 82.153.62.71
-  port: 1270
+- type: vmess
+  name: 加拿大|非代理·广播|03
+  server: 178.93.212.150
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
   cipher: auto
+  alterId: 0
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 德国|非代理·广播|01
-  server: 140.225.209.173
-  port: 2083
-  type: vless
-  uuid: c89b038d-0aff-474f-aa66-c2e0936e1132
-  tls: true
-  alpn:
-  - http/1.1
-  servername: speedtestmark.com
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /vless-ws
-  udp: true
+  sni: xmfhlpy.com
+  skip-cert-verify: false
 - type: vmess
-  name: 瑞典|代理·广播|01
-  server: 151.247.88.8
+  name: 加拿大|非代理·广播|04
+  server: 178.93.212.98
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -345,68 +434,249 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: 美国|代理·原生|03
-  server: 38.6.222.132
-  port: 11008
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
+- type: vmess
+  name: 加拿大|非代理·广播|05
+  server: 178.93.212.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|06
+  server: 178.93.212.224
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|07
+  server: 178.93.212.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|08
+  server: 178.93.212.222
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|09
+  server: 178.93.212.143
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|10
+  server: 178.93.212.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|11
+  server: 178.93.212.195
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: 英国|非代理·广播|01
+  type: vless
+  server: s3-waw3.storage.bymsystems.uk
+  port: 8443
+  uuid: f268ab14-c507-48f9-80e6-4ea6f2d0517f
+  udp: true
+  tls: true
+  servername: s3-waw3.storage.bymsystems.uk
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 8c9yGH4Lo6n-B7OO2nvWcNt1_VKEgRHxPL2qdmBEYnc
+    short-id: 052c5e9bbb2d3fd5
+  network: xhttp
+  xhttp-opts:
+    path: /s3/objects
+    host: s3-waw3.storage.bymsystems.uk
+    mode: auto
+- name: 哥伦比亚|非代理·广播|01
+  server: 78.105.114.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 德国|非代理·广播|02
+  encryption: mlkem768x25519plus.native.0rtt.JrUeWUmM0XPAfzS5u7r1M6tz2x4klhwTaiAhfaQ1Y24
+  network: xhttp
+  port: 43958
+  server: 51.195.40.174
+  sub_tag: B007-260618
+  type: vless
+  udp: true
+  uuid: 1b4341e1-2e73-4cc2-bf0d-02f15e96dc2c
+  xhttp-opts:
+    host: www.googletagmanager.com
+    mode: auto
+    path: /
+    x-padding-bytes: 100-1000
+  xudp: true
+  packet-encoding: xudp
+- type: vmess
+  name: 加拿大|非代理·广播|12
+  server: 178.93.212.170
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|13
+  server: 178.93.212.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: vmess
+  name: 加拿大|非代理·广播|14
+  server: 178.93.212.168
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- type: hysteria
+  name: 美国|非代理·原生|12
+  server: 137.175.82.42
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
   sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+- name: 西班牙|非代理·广播|01
+  type: vless
+  server: es1.efv.me
+  port: 443
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
   udp: true
-- name: 意大利|代理·广播|01
+  tls: true
+  servername: es1.efv.me
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+    host: es1.efv.me
+    mode: stream-one
+- name: 哈萨克斯坦|代理·原生|01
+  type: vless
+  server: kazakhstan.letsconnectpoint.com
+  port: 443
+  uuid: 703911ba-0247-474b-bd58-61a6a7ac1c4a
+  udp: true
+  tls: true
+  servername: kazakhstan.letsconnectpoint.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: v36yrZJ-5Zikx9eh_SXaoDS2GuobOA4_WLagBVO0vxk
+    short-id: a9c3f7e2
+- name: 乌克兰|非代理·广播|01
   type: ss
-  server: 202.50.253.72
+  server: 178.94.237.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 德国|代理·广播|02
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  udp: true
-  sni: hk.catxstar.com
+- name: 以色列|非代理·广播|01
+  server: 79.176.255.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- type: hysteria
+  name: 美国|非代理·原生|13
+  server: 137.175.82.41
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
   skip-cert-verify: true
-- name: 意大利|代理·广播|02
-  type: ss
-  server: 202.50.253.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 意大利|代理·广播|03
-  type: ss
-  server: 202.50.253.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 德国|代理·广播|03
-  type: vmess
-  server: 178.208.178.6
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: vmess
+  name: 加拿大|非代理·广播|15
+  server: 178.93.212.132
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
   cipher: auto
+  alterId: 0
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 德国|VPN·广播|01
-  type: vmess
-  server: 82.153.62.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
 proxy-groups:
 - name: 选择节点
   type: select
